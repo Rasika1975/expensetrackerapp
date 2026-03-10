@@ -7,6 +7,8 @@ import SummaryPanel from "./SummaryPanel.jsx";
 import CurrencyConverter from "./components/CurrencyConverter.jsx";
 import ExpenseChart from "./components/ExpenseChart";
 
+const BASE_URL = "https://expensetrackerapp-n3mw.onrender.com";
+
 function App() {
 
   const [expenses, setExpenses] = useState([]);
@@ -19,7 +21,7 @@ function App() {
     const fetchExpenses = async () => {
       try {
 
-        const res = await axios.get("http://localhost:5000/api/expenses");
+        const res = await axios.get(`${BASE_URL}/api/expenses`);
 
         setExpenses(res.data);
 
@@ -63,7 +65,7 @@ function App() {
     try {
 
       const res = await axios.post(
-        "http://localhost:5000/api/expenses",
+        `${BASE_URL}/api/expenses`,
         expense
       );
 
@@ -82,7 +84,7 @@ function App() {
 
     try {
 
-      await axios.delete(`http://localhost:5000/api/expenses/${id}`);
+      await axios.delete(`${BASE_URL}/api/expenses/${id}`);
 
       setExpenses((prevExpenses) =>
         prevExpenses.filter((expense) => expense._id !== id)
